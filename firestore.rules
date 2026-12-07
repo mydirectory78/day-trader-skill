@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidPortfolio(data, userId) {
+      return data.keys().hasAll(['userId', 'cash', 'budget', 'paperTradingEnabled', 'liveTradingEnabled']) &&
+             data.userId is string && data.userId == userId &&
+             data.cash is number && data.cash >= 0 &&
+             data.budget is number && data.budget >= 0 &&
+             data.paperTradingEnabled is bool &&
+             data.liveTradingEnabled is bool && data.liveTradingEnabled == false;
+    }
+
+    function isValidOrder(data, userId) {
+      return data.keys().hasAll(['userId', 'orderId', 'symbol', 'marketType', 'side', 'qty', 'entryPrice', 'status', 'approvedWithYes']) &&
+             data.userId is string && data.userId == userId &&
+             data.orderId is string && data.orderId.size() > 0 && data.orderId.size() <= 64 &&
+             data.symbol is string && data.symbol.size() > 0 && data.symbol.size() <= 24 &&
+             data.marketType in ['US_STOCK', 'CRYPTO_SPOT', 'CRYPTO_FUTURES'] &&
+             data.side in ['BUY', 'SELL', 'LONG', 'SHORT'] &&
+             data.qty is number && data.qty > 0 &&
+             data.entryPrice is number && data.entryPrice > 0 &&
+             data.status in ['PENDING', 'FILLED', 'CLOSED', 'CANCELLED'] &&
+             data.approvedWithYes is bool && data.approvedWithYes == true &&
+             (!('leverage' in data) || (data.leverage is number && data.leverage >= 1 && data.leverage <= 20));
+    }
+
+    function isValidAlert(data, userId) {
+      return data.keys().hasAll(['userId', 'symbol', 'kind', 'threshold', 'status']) &&
+             data.userId is string && data.userId == userId &&
+             data.symbol is string && data.symbol.size() > 0 && data.symbol.size() <= 24 &&
+             data.kind in ['above', 'below', 'stop', 'target', 'pct_move', 'opening_bell', 'closing_bell'] &&
+             data.threshold is number &&
+             data.status in ['armed', 'fired', 'cancelled'];
+    }
+
+    function isValidWatchlistItem(data, userId) {
+      return data.keys().hasAll(['userId', 'symbol', 'marketType']) &&
+             data.userId is string && data.userId == userId &&
+             data.symbol is string && data.symbol.size() > 0 && data.symbol.size() <= 24 &&
+             data.marketType in ['US_STOCK', 'CRYPTO_SPOT', 'CRYPTO_FUTURES'];
+    }
+
+    match /users/{userId} {
+      match /portfolios/{portfolioId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidPortfolio(request.resource.data, userId);
+        allow update: if isOwner(userId) && isValidPortfolio(request.resource.data, userId) &&
+                      request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /orders/{orderId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidOrder(request.resource.data, userId);
+        allow update: if isOwner(userId) && isValidOrder(request.resource.data, userId) &&
+                      request.resource.data.userId == resource.data.userId &&
+                      request.resource.data.orderId == resource.data.orderId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /alerts/{alertId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidAlert(request.resource.data, userId);
+        allow update: if isOwner(userId) && isValidAlert(request.resource.data, userId) &&
+                      request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /watchlists/{itemId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidWatchlistItem(request.resource.data, userId);
+        allow update: if isOwner(userId) && isValidWatchlistItem(request.resource.data, userId) &&
+                      request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

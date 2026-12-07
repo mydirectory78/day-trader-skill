@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-daytrade-27871037-c4af-4103-9312-4c7cd70a9071",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    }
+  }
+}

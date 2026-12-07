@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">NOVA TRADE AI</string>
+    <string name="default_web_client_id" translatable="false">826603984256-pnntik7daggc8j5rt5n8hbanglmn6fk0.apps.googleusercontent.com</string>
+    <string name="tagline">Institutional Day Trading, Crypto Spot &amp; Futures Engine</string>
+    <string name="paper_mode_banner">PAPER TRADING ON • LIVE TRADING LOCKED OFF</string>
+    <string name="mit_attribution">Ported from day-trader-skill • MIT License • Copyright (c) 2026 Jake Schincariol</string>
 </resources>

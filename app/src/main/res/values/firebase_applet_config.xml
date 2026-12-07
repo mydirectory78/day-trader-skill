@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-daytrade-27871037-c4af-4103-9312-4c7cd70a9071</string>
+    <string name="recaptcha_site_key" translatable="false">6LfjqEEuAAAAAFJTtmGlTRYfAMGjiEi2ePejFDCX</string>
+</resources>

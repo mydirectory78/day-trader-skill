@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "PortfolioConfig": {
+      "title": "PortfolioConfig",
+      "description": "User budget, cash balance, and risk guardrail configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cash": { "type": "number" },
+        "budget": { "type": "number" },
+        "maxLossPerTrade": { "type": "number" },
+        "maxPositionPct": { "type": "number" },
+        "maxOrderDollars": { "type": "number" },
+        "cashBuffer": { "type": "number" },
+        "minRewardRisk": { "type": "number" },
+        "maxDailyLoss": { "type": "number" },
+        "maxTradesPerDay": { "type": "integer" },
+        "defaultLeverage": { "type": "integer" },
+        "maxLeverage": { "type": "integer" },
+        "paperTradingEnabled": { "type": "boolean" },
+        "liveTradingEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "cash", "budget", "paperTradingEnabled", "liveTradingEnabled"]
+    },
+    "PaperOrder": {
+      "title": "PaperOrder",
+      "description": "Paper trading order ticket and fill record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "marketType": { "type": "string" },
+        "side": { "type": "string" },
+        "qty": { "type": "number" },
+        "entryPrice": { "type": "number" },
+        "stopPrice": { "type": "number" },
+        "targetPrice": { "type": "number" },
+        "leverage": { "type": "integer" },
+        "feeDollars": { "type": "number" },
+        "slippageDollars": { "type": "number" },
+        "liquidationPrice": { "type": "number" },
+        "status": { "type": "string" },
+        "approvedWithYes": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "symbol", "marketType", "side", "qty", "entryPrice", "status", "approvedWithYes"]
+    },
+    "PriceAlertRule": {
+      "title": "PriceAlertRule",
+      "description": "User price, stop, target, percentage move, or NYSE bell alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "kind": { "type": "string" },
+        "threshold": { "type": "number" },
+        "note": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "kind", "threshold", "status"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Saved watchlist symbol across NYSE/NASDAQ, Crypto Spot, or Crypto Futures.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "marketType": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "symbol", "marketType"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/portfolios/{portfolioId}": {
+      "schema": { "$ref": "#/entities/PortfolioConfig" },
+      "description": "User-scoped portfolio and risk budget settings."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/PaperOrder" },
+      "description": "User-scoped paper trading order tickets and positions."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PriceAlertRule" },
+      "description": "User-scoped market and bell alerts."
+    },
+    "/users/{userId}/watchlists/{itemId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User-scoped watchlist tickers."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer glowing ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,24 A30,30 0 1,1 53.9,24 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="#38BDF8" />
+    <!-- Bearish candle left -->
+    <path
+        android:fillColor="#F43F5E"
+        android:pathData="M35,44h6v18h-6z" />
+    <path
+        android:pathData="M38,38v28"
+        android:strokeWidth="2"
+        android:strokeColor="#F43F5E" />
+    <!-- Bullish candle center -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M48,38h6v24h-6z" />
+    <path
+        android:pathData="M51,32v35"
+        android:strokeWidth="2"
+        android:strokeColor="#10B981" />
+    <!-- Breakout candle right -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M61,31h6v27h-6z" />
+    <path
+        android:pathData="M64,26v37"
+        android:strokeWidth="2"
+        android:strokeColor="#10B981" />
+    <!-- AI Spark star crest -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M73,27 L75,32 L80,34 L75,36 L73,41 L71,36 L66,34 L71,32 Z" />
+</vector>
