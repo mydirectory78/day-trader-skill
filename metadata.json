@@ -1,0 +1,8 @@
+{
+  "name": "NOVA TRADE AI",
+  "description": "Production-grade native Android trading dashboard for US Stocks, Crypto Spot, and Crypto Futures with paper trading, ORB scanner, Monte Carlo Time Machine, SEC EDGAR & Congress PTR tracking, strict risk management, and Gemini AI insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
